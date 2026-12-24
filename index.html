@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="A Christmas surprise for Luis Emilio.">
+<title>Un regalo para Luis Emilio</title>
+<style>
+:root { color-scheme: dark; --red: #e50015; --cream: #f7eedf; --paper: #f4e9d7; }
+* { box-sizing: border-box; }
+html,body { margin:0; min-height:100%; background:#000; }
+body { font-family: Arial, Helvetica, sans-serif; color:var(--cream); overflow-x:hidden; }
+button { font:inherit; }
+main { position:relative; min-height:100vh; min-height:100svh; display:grid; place-items:center; isolation:isolate; padding:24px 20px; overflow:hidden; }
+.open-screen { display:flex; flex-direction:column; align-items:center; justify-content:center; width:min(100%, 650px); min-height: min(460px, 76svh); gap:35px; transition:opacity .38s ease,transform .45s ease; }
+.open-screen.leaving { opacity:0; transform:translateY(65px) scale(.9); pointer-events:none; }
+.envelope-button { position:relative; display:block; appearance:none; border:0; background:transparent; width:100%; padding:0; cursor:pointer; color:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; perspective:1400px; }
+.envelope-button:focus-visible { outline:2px solid var(--cream); outline-offset:14px; border-radius:6px; }
+.envelope { position:relative; width:100%; aspect-ratio: 1.65; filter:drop-shadow(0 18px 28px rgba(229,0,21,.15)); transform-origin:center; }
+.back { position:absolute; inset:0; background:#bc0010; border-radius:7px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
+.insert { position:absolute; width:90%; left:5%; top:6%; display:block; border-radius:3px; z-index:1; transform:translateY(12%); opacity:0; box-shadow:0 8px 20px #0005; transition:transform .85s cubic-bezier(.2,.85,.3,1), opacity .25s ease; }
+.pocket { position:absolute; inset:0; z-index:2; border-radius:7px; overflow:hidden; background:linear-gradient(155deg,#faf2e5 0%,#f2e6d3 100%); }
+.envelope.open .pocket { clip-path:polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
+.pocket::before,.pocket::after { content:""; position:absolute; inset:0; pointer-events:none; }
+.pocket::before { background:#e8d9c3; clip-path:polygon(0 0, 50% 70%,0 100%); }
+.pocket::after { background:#efdfc8; clip-path:polygon(100% 0,100% 100%,50% 70%); }
+.paper-front { position:absolute; inset:0; z-index:1; background:linear-gradient(160deg,#fff5e6,#f4e9d7 62%); clip-path:polygon(0 100%,50% 22%,100% 100%); }
+.flap { position:absolute; inset:0 0 auto; height:55%; z-index:4; transform-origin:top; transform-style:preserve-3d; transition:transform .68s cubic-bezier(.3,.05,.25,1); }
+.flap-face { position:absolute; inset:0; background:linear-gradient(155deg,#f20723 0%,var(--red) 43%,#c90015 100%); clip-path:polygon(0 0,100% 0,50% 100%); border-radius:7px 7px 0 0; }
+.flap-face::after { content:""; position:absolute; inset:3px 7px 8px; background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 70%); clip-path:polygon(0 0,100% 0,50% 100%); }
+.seal { position:absolute; z-index:5; left:50%; top:51%; width:clamp(43px,9%,65px); aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); display:grid; place-items:center; background:radial-gradient(circle at 35% 25%,#fff8ed,#f5e8d0 65%,#d9bea0); color:#dd0018; box-shadow:0 3px 7px #5008, inset 0 0 0 3px #f8efdf, inset 0 0 0 4px #c6a78a; transition:opacity .2s ease, transform .25s ease; }
+.seal svg { width:55%; height:55%; }
+.address { position:absolute; z-index:3; bottom:8.5%; left:7%; right:7%; text-align:center; color:#371416; line-height:1.4; transition:opacity .28s ease; }
+.from { font-size:clamp(12px,2.65vw,17px); font-weight:500; margin:0 0 4px; }
+.from strong { font-weight:700; color:#a50012; }
+.to { font-family:Georgia, 'Times New Roman',serif; font-size:clamp(23px,5.5vw,39px); letter-spacing:-.04em; margin:0; }
+.to span { font-size:.47em; color:#a50012; letter-spacing:0; font-family:Arial,sans-serif; font-weight:700; vertical-align:middle; }
+.envelope.open .seal { opacity:0; transform:translate(-50%,-50%) scale(1.3); }
+.envelope.open .flap { transform:rotateX(180deg); z-index:0; }
+.envelope.open .insert { opacity:1; transform:translateY(-58%) rotate(-2deg); }
+.envelope.open .address { opacity:0; }
+.envelope.shake { animation:shake .48s cubic-bezier(.2,.7,.4,1); }
+@keyframes shake { 0%,100%{transform:translateX(0) rotate(0)} 16%{transform:translateX(-9px) rotate(-2.8deg)} 33%{transform:translateX(8px) rotate(2.3deg)} 50%{transform:translateX(-6px) rotate(-1.7deg)} 68%{transform:translateX(5px) rotate(1.1deg)} 85%{transform:translateX(-2px) rotate(-.5deg)} }
+.prompt { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.hint { margin:0; color:#e3dacf; font-size:16px; font-weight:400; letter-spacing:.01em; text-align:center; }
+.dots { display:flex; gap:9px; }
+.dot { width:9px; height:9px; border-radius:50%; border:1px solid #a89b8c; background:transparent; transition:background .2s,border-color .2s,transform .2s; }
+.dot.filled { background:var(--red); border-color:var(--red); transform:scale(1.12); }
+.reveal { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 18px; gap:22px; visibility:hidden; opacity:0; pointer-events:none; transform:translateY(32px) scale(.93); transition:opacity .6s ease, transform .6s cubic-bezier(.18,.85,.24,1); }
+.reveal.visible { visibility:visible; opacity:1; pointer-events:auto; transform:none; }
+.gift-image { display:block; width:auto; height:auto; max-width:min(100%,1100px); max-height:calc(100svh - 105px); object-fit:contain; border-radius:4px; border:1px solid rgba(255,255,255,.12); box-shadow:0 16px 70px #e5001522; }
+.replay { border:1px solid #69615a; border-radius:100px; background:transparent; color:var(--cream); display:flex; align-items:center; gap:9px; padding:11px 18px; font-size:14px; cursor:pointer; touch-action:manipulation; }
+.replay:hover { background:#211a17; border-color:var(--cream); }
+.replay:focus-visible { outline:2px solid var(--cream); outline-offset:5px; }
+#confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+@media (max-width:420px) { main{padding:20px 14px} .open-screen{gap:28px} .from{font-size:12px} .address{bottom:8%;left:5%;right:5%} .to{font-size:27px} }
+@media (max-height:470px) and (orientation:landscape) { .open-screen{width:min(58vw,480px);gap:16px} .prompt{gap:8px} }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+</style>
+</head>
+<body>
+<main id="scene">
+  <section class="open-screen" id="closed">
+    <button class="envelope-button" id="envelopeButton" aria-label="Open the gift envelope. Tap three times.">
+      <span class="envelope" id="envelope" style="display:block">
+        <span class="back"></span>
+        <img class="insert" src="card.png" alt="" aria-hidden="true">
+        <span class="pocket"><span class="paper-front"></span></span>
+        <span class="address">
+          <span class="from" style="display:block"><strong>From:</strong> Madrina Pau.</span>
+          <span class="to" style="display:block"><span>To:</span> Luis Emilio</span>
+        </span>
+        <span class="flap"><span class="flap-face"></span></span>
+        <span class="seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 1.5 18.1 12.4 26.3 5.7 21.4 14.2 31 16 21.4 17.8 26.3 26.3 18.1 19.6 16 30.5 13.9 19.6 5.7 26.3 10.6 17.8 1 16 10.6 14.2 5.7 5.7 13.9 12.4Z"/></svg></span>
+      </span>
+    </button>
+    <div class="prompt">
+      <p class="hint" id="hint" aria-live="polite">Tap 3 times to open</p>
+      <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </section>
+  <section class="reveal" id="reveal" aria-hidden="true" inert>
+    <img class="gift-image" src="card.png" alt="Regalo navideño para Luis Emilio: cupón de 100.000 pesos para una extensión de pistas de Mario Kart.">
+    <button class="replay" id="replay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.65 6.36M3 12V5m0 7h7"/></svg> Open again</button>
+  </section>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script>
+const scene = document.getElementById('scene');
+const envelope = document.getElementById('envelope');
+const button = document.getElementById('envelopeButton');
+const closed = document.getElementById('closed');
+const reveal = document.getElementById('reveal');
+const hint = document.getElementById('hint');
+const dots = [...document.querySelectorAll('.dot')];
+const replay = document.getElementById('replay');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let taps=0, opening=false, timers=[], frame=0;
+function later(fn, delay){timers.push(setTimeout(fn, reduced.matches?0:delay));}
+function tap(){
+  if(opening)return;
+  taps++;
+  dots.forEach((dot,i)=>dot.classList.toggle('filled',i<taps));
+  envelope.classList.remove('shake');
+  void envelope.offsetWidth;
+  envelope.classList.add('shake');
+  if(taps<3){
+    hint.textContent=taps===1?'2 more taps':'1 more tap';
+    return;
+  }
+  opening=true;
+  hint.textContent='Opening your gift…';
+  button.disabled=true;
+  later(()=>{
+    envelope.classList.remove('shake');
+    envelope.classList.add('open');
+    later(()=>confetti(),380);
+    later(()=>{
+      closed.classList.add('leaving');
+      closed.setAttribute('aria-hidden','true');
+      closed.inert=true;
+      reveal.classList.add('visible');
+      reveal.removeAttribute('aria-hidden');
+      reveal.inert=false;
+      replay.focus({preventScroll:true});
+    },1050);
+  },400);
+}
+scene.addEventListener('click', e=>{if(!e.target.closest('#reveal'))tap();});
+function reset(){
+  timers.forEach(clearTimeout); timers=[];
+  opening=false;taps=0;
+  button.disabled=false;
+  reveal.classList.remove('visible');reveal.setAttribute('aria-hidden','true');reveal.inert=true;
+  closed.inert=false;closed.removeAttribute('aria-hidden');closed.classList.remove('leaving');
+  envelope.classList.remove('open','shake');
+  dots.forEach(dot=>dot.classList.remove('filled'));
+  hint.textContent='Tap 3 times to open';
+  cancelAnimationFrame(frame);
+  const c=document.getElementById('confetti');c.getContext('2d').clearRect(0,0,c.width,c.height);
+  button.focus({preventScroll:true});
+}
+replay.addEventListener('click',reset);
+function confetti(){
+  if(reduced.matches)return;
+  const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');
+  const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+  const colors=['#e50015','#f7eedf','#ffce6a','#ffffff','#ff5b65','#ae0010'];
+  const rect=envelope.getBoundingClientRect();
+  const particles=Array.from({length:155},()=>{
+    const angle=-Math.PI*(.12+Math.random()*.76),speed=5+Math.random()*12;
+    return {x:rect.left+rect.width/2+(Math.random()-.5)*rect.width*.5,y:rect.top+rect.height*.22,
+      vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-2,rotation:Math.random()*6.28,
+      spin:(Math.random()-.5)*.23,s:5+Math.random()*7,color:colors[Math.floor(Math.random()*colors.length)]};
+  });
+  let start=performance.now(),prev=start;
+  function draw(now){
+    const t=Math.min((now-prev)/16.67,2),elapsed=now-start;prev=now;
+    ctx.clearRect(0,0,w,h);
+    for(const p of particles){
+      p.x+=p.vx*t;p.y+=p.vy*t;p.vy+=.19*t;p.vx*=Math.pow(.992,t);p.rotation+=p.spin*t;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.globalAlpha=Math.max(0,Math.min(1,(3600-elapsed)/700));ctx.fillStyle=p.color;
+      ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.63);ctx.restore();
+    }
+    if(elapsed<3600)frame=requestAnimationFrame(draw);else ctx.clearRect(0,0,w,h);
+  }
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
